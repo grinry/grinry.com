@@ -1,4 +1,4 @@
-const CACHE_NAME = "grinry-static-v2";
+const CACHE_NAME = "grinry-static-v4";
 const PRELOAD_URLS = [
   "/",
   "/about/",
@@ -7,8 +7,13 @@ const PRELOAD_URLS = [
   "/projects/",
   "/updates/",
   "/manifest.webmanifest",
-  "/icons/icon.svg",
-  "/icons/icon-maskable.svg",
+  "/logo.png",
+  "/favicon.ico",
+  "/apple-icon.png",
+  "/icons/favicon-32x32.png",
+  "/icons/icon-192.png",
+  "/icons/icon-512.png",
+  "/icons/icon-maskable-512.png",
 ];
 
 self.addEventListener("install", (event) => {

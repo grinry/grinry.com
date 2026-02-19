@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Github, Linkedin, Twitter, Youtube } from "lucide-react";
 import { JetBrains_Mono, Sora } from "next/font/google";
+import Image from "next/image";
 import Link from "next/link";
 
 import { PwaRegister } from "@/components/pwa-register";
@@ -65,6 +66,21 @@ export const metadata: Metadata = {
     },
   },
   manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/icons/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/icons/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: [{ url: "/favicon.ico" }],
+  },
+  appleWebApp: {
+    capable: true,
+    title: SITE_CONFIG.name,
+    statusBarStyle: "default",
+  },
 };
 
 export const viewport: Viewport = {
@@ -88,7 +104,15 @@ export default function RootLayout({
           <header className="site-header">
             <div className="site-header-inner">
               <Link className="brand-link" href="/">
-                Rytis Grincevičius
+                <Image
+                  className="brand-logo"
+                  src="/logo.png"
+                  alt=""
+                  width={20}
+                  height={20}
+                  priority
+                />
+                <span>Rytis Grincevičius</span>
               </Link>
               <nav className="site-nav" aria-label="Primary">
                 {/* <Link href="/projects">Projects</Link> */}

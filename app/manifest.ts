@@ -12,19 +12,36 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: "#f6f2ea",
-    theme_color: "#0f2f3a",
+    background_color: "#ffffff",
+    theme_color: "#111111",
     icons: [
       {
-        src: "/icons/icon.svg",
-        sizes: "any",
-        type: "image/svg+xml",
+        src: "/icons/icon-192.png",
+        sizes: "192x192",
+        type: "image/png",
       },
       {
-        src: "/icons/icon-maskable.svg",
-        sizes: "any",
-        type: "image/svg+xml",
+        src: "/icons/icon-512.png",
+        sizes: "512x512",
+        type: "image/png",
+      },
+      {
+        src: "/icons/icon-maskable-512.png",
+        sizes: "512x512",
+        type: "image/png",
         purpose: "maskable",
+      },
+    ],
+    screenshots: [
+      {
+        src: "/screenshots/pwa-desktop.png",
+        sizes: "1280x720",
+        type: "image/png",
+      },
+      {
+        src: "/screenshots/pwa-mobile.png",
+        sizes: "720x1280",
+        type: "image/png",
       },
     ],
   };
