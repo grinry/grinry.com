@@ -1,11 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-   output: 'export',
-   images: {
+  output: "export",
+  trailingSlash: true,
+  skipTrailingSlashRedirect: true,
+  images: {
     unoptimized: true,
-    // loader: 'default',
-   }
+  },
 };
 
 export default nextConfig;

@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# grinry.com
 
-## Getting Started
+Static-first personal website built with Next.js 16 + TypeScript and exported for Cloudflare Pages.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Slug-based pages:
+  - blog posts at `/p/:slug`
+  - projects at `/projects/:slug`
+  - updates at `/updates/:slug`
+- Markdown content from `content/**/*.md` with frontmatter.
+- SEO defaults + per-page metadata.
+- Build-time `sitemap.xml` and `robots.txt`.
+- JSON-LD structured data (`WebSite`, section collections, and post schemas).
+- PWA manifest + service worker registration.
+- Open Graph images from frontmatter (`image`) or dynamically generated per post.
+- Optional Google Analytics if `GTAG_ID` (or `gtag_id`) env var is set.
+
+## Content format
+
+Place markdown files in one of:
+
+- `content/blog`
+- `content/projects`
+- `content/updates`
+
+Frontmatter schema:
+
+```yaml
+---
+title: "Post title"
+description: "Short summary for SEO and cards"
+date: "2026-02-19"
+updated: "2026-02-20" # optional
+tags: [nextjs, seo] # optional
+image: "/images/example.svg" # optional
+draft: false # optional
+---
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Commands
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+bun run dev
+bun run lint
+bun run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Cloudflare Pages deploy
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Build command: `bun run build`
+- Build output directory: `out`
+- Recommended env vars:
+  - `NEXT_PUBLIC_SITE_URL` (for canonical URLs and sitemap host)
+  - `GTAG_ID` (optional, enables `gtag.js` via Next.js `@next/third-parties/google`)

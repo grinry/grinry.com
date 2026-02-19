@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d2633" />
+      <stop offset="48%" stop-color="#134d5f" />
+      <stop offset="100%" stop-color="#f1c47a" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <g fill="#f8f3ea" font-family="Sora, sans-serif">
+    <text x="80" y="180" font-size="38" opacity="0.82">Blog</text>
+    <text x="80" y="292" font-size="74" font-weight="700">Rytis Grincevičius</text>
+    <text x="80" y="370" font-size="74" font-weight="700">Web Developer</text>
+    <text x="80" y="458" font-size="32" opacity="0.9">web3, web-games, everything in between</text>
+    <text x="80" y="556" font-size="30" opacity="0.8">grinry.com</text>
+  </g>
+</svg>
