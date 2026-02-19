@@ -20,6 +20,7 @@ import {
 
 const CONTENT_DIRECTORY = path.join(process.cwd(), "content");
 const MARKDOWN_EXTENSION_REGEX = /\.(md|mdx)$/i;
+const DATE_PREFIX_REGEX = /^\d{4}[-_]\d{2}[-_]\d{2}(?:[-_]+)?/;
 
 interface InternalContentEntry extends ContentEntry {
   sourcePath: string;
@@ -33,22 +34,35 @@ const frontmatterSchema = z.object({
   updated: z.string().min(1).optional(),
   tags: z.array(z.string().min(1)).optional(),
   image: z.string().min(1).optional(),
-  draft: z.boolean().optional(),
+  draft: z.boolean(),
 });
-
-const includeDrafts =
-  process.env.INCLUDE_DRAFTS === "true" || process.env.NODE_ENV !== "production";
 
 export function isContentSection(value: string): value is ContentSection {
   return CONTENT_SECTIONS.includes(value as ContentSection);
 }
 
-function buildEntryUrl(section: ContentSection, slug: string): string {
-  if (section === "blog") {
-    return `/p/${slug}`;
+function buildEntryUrl(slug: string): string {
+  return `/p/${slug}`;
+}
+
+function slugFromFilename(filename: string, sourcePath: string): string {
+  const basename = filename.replace(MARKDOWN_EXTENSION_REGEX, "");
+  const withoutDatePrefix = basename.replace(DATE_PREFIX_REGEX, "");
+  const slug = withoutDatePrefix
+    .trim()
+    .toLowerCase()
+    .replace(/[_\s]+/g, "-")
+    .replace(/[^a-z0-9-]/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+
+  if (!slug) {
+    throw new Error(
+      `Unable to generate slug from "${sourcePath}". Add text after the date prefix.`,
+    );
   }
 
-  return `/${section}/${slug}`;
+  return slug;
 }
 
 function normalizeImagePath(image?: string): string | undefined {
@@ -103,6 +117,7 @@ function toPublicEntry(entry: InternalContentEntry): ContentEntry {
 
 const readContentEntries = cache((): InternalContentEntry[] => {
   const entries: InternalContentEntry[] = [];
+  const slugToPath = new Map<string, string>();
 
   for (const section of CONTENT_SECTIONS) {
     const sectionDirectory = path.join(CONTENT_DIRECTORY, section);
@@ -129,13 +144,23 @@ const readContentEntries = cache((): InternalContentEntry[] => {
       }
 
       const metadata = parsedMetadata.data;
-      const slug = item.name.replace(MARKDOWN_EXTENSION_REGEX, "");
+      const slug = slugFromFilename(item.name, sourcePath);
+
+      if (slugToPath.has(slug)) {
+        const existingPath = slugToPath.get(slug);
+
+        throw new Error(
+          `Duplicate slug "${slug}" generated from "${sourcePath}" and "${existingPath}".`,
+        );
+      }
+
+      slugToPath.set(slug, sourcePath);
       const stats = fs.statSync(sourcePath);
 
       const entry: InternalContentEntry = {
         section,
         slug,
-        url: buildEntryUrl(section, slug),
+        url: buildEntryUrl(slug),
         title: metadata.title,
         description: metadata.description,
         date: toIsoDate(metadata.date, sourcePath, "date"),
@@ -144,14 +169,14 @@ const readContentEntries = cache((): InternalContentEntry[] => {
           : undefined,
         tags: metadata.tags ?? [],
         image: normalizeImagePath(metadata.image),
-        draft: metadata.draft ?? false,
+        draft: metadata.draft,
         readingTimeMinutes: estimateReadingTimeMinutes(content),
         lastModified: stats.mtime.toISOString(),
         sourcePath,
         rawContent: content,
       };
 
-      if (!entry.draft || includeDrafts) {
+      if (!entry.draft) {
         entries.push(entry);
       }
     }
@@ -170,11 +195,12 @@ export function getEntriesBySection(section: ContentSection): ContentEntry[] {
   return getAllEntries().filter((entry) => entry.section === section);
 }
 
-export function getEntryBySlug(
-  section: ContentSection,
-  slug: string,
-): ContentEntry | undefined {
-  return getEntriesBySection(section).find((entry) => entry.slug === slug);
+export function getEntryBySlug(slug: string): ContentEntry | undefined {
+  return getAllEntries().find((entry) => entry.slug === slug);
+}
+
+export function getAllEntrySlugs(): string[] {
+  return getAllEntries().map((entry) => entry.slug);
 }
 
 async function renderMarkdownToHtml(markdown: string): Promise<string> {
@@ -189,11 +215,9 @@ async function renderMarkdownToHtml(markdown: string): Promise<string> {
   return processed.toString();
 }
 
-export const getRenderedEntry = cache(
-  async (section: ContentSection, slug: string): Promise<RenderedContentEntry | null> => {
-    const internalEntry = readContentEntries().find(
-      (entry) => entry.section === section && entry.slug === slug,
-    );
+export const getRenderedEntryBySlug = cache(
+  async (slug: string): Promise<RenderedContentEntry | null> => {
+    const internalEntry = readContentEntries().find((entry) => entry.slug === slug);
 
     if (!internalEntry) {
       return null;

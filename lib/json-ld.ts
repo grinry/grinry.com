@@ -47,6 +47,29 @@ export function sectionJsonLd(
   };
 }
 
+export function archiveJsonLd(entries: ContentEntry[]): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Archive",
+    description: "Chronological archive of all published entries.",
+    url: absoluteUrl("/archive"),
+    isPartOf: {
+      "@type": "WebSite",
+      name: SITE_CONFIG.name,
+      url: SITE_CONFIG.url,
+    },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: entries.map((entry, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: absoluteUrl(entry.url),
+      })),
+    },
+  };
+}
+
 export function entryJsonLd(entry: ContentEntry): JsonLd {
   const typeBySection: Record<ContentSection, string> = {
     blog: "BlogPosting",

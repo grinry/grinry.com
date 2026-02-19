@@ -2,6 +2,7 @@
 title: "Update: week 3, February 2026"
 description: "Shipped slug-based pages, static sitemap, and analytics toggle via environment variable."
 date: "2026-02-19"
+draft: true
 tags:
   - updates
   - release

@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 
-import { getEntriesBySection, getEntryBySlug } from "@/lib/content";
+import { getAllEntrySlugs, getEntryBySlug } from "@/lib/content";
+import { SECTION_LABELS } from "@/types/content";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -38,14 +39,12 @@ function fallbackImage() {
 }
 
 export function generateStaticParams() {
-  return getEntriesBySection("blog").map((entry) => ({
-    slug: entry.slug,
-  }));
+  return getAllEntrySlugs().map((slug) => ({ slug }));
 }
 
 export default async function OpenGraphImage({ params }: OpenGraphImageProps) {
   const { slug } = await params;
-  const entry = getEntryBySlug("blog", slug);
+  const entry = getEntryBySlug(slug);
 
   if (!entry) {
     return fallbackImage();
@@ -77,7 +76,7 @@ export default async function OpenGraphImage({ params }: OpenGraphImageProps) {
             fontSize: "24px",
           }}
         >
-          Blog
+          {SECTION_LABELS[entry.section]}
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <p style={{ margin: 0, fontSize: "64px", lineHeight: 1.1, fontWeight: 700 }}>

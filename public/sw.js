@@ -1,6 +1,8 @@
-const CACHE_NAME = "grinry-static-v1";
+const CACHE_NAME = "grinry-static-v2";
 const PRELOAD_URLS = [
   "/",
+  "/about/",
+  "/archive/",
   "/blog/",
   "/projects/",
   "/updates/",

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { Github, Linkedin, Twitter, Youtube } from "lucide-react";
 import { JetBrains_Mono, Sora } from "next/font/google";
 import Link from "next/link";
 
@@ -67,8 +68,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f2f3a",
-  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0b" },
+  ],
+  colorScheme: "normal",
 };
 
 export default function RootLayout({
@@ -84,18 +88,58 @@ export default function RootLayout({
           <header className="site-header">
             <div className="site-header-inner">
               <Link className="brand-link" href="/">
-                Rytis Grincevicius
+                Rytis Grincevičius
               </Link>
               <nav className="site-nav" aria-label="Primary">
-                <Link href="/blog">Blog</Link>
-                <Link href="/projects">Projects</Link>
-                <Link href="/updates">Updates</Link>
+                <Link href="/">Homepage</Link>
+                {/* <Link href="/projects">Projects</Link> */}
+                {/* <Link href="/updates">Updates</Link> */}
+                <Link href="/archive">Archive</Link>
+                <Link href="/about">About</Link>
               </nav>
             </div>
           </header>
           <main className="site-main">{children}</main>
           <footer className="site-footer">
-            <p>© {new Date().getFullYear()} Rytis Grincevicius</p>
+            <p>© {new Date().getFullYear()} Rytis Grincevičius</p>
+            <nav className="site-footer-links" aria-label="Social links">
+              <a
+                href={SITE_CONFIG.twitterUrl}
+                target="_blank"
+                rel="noopener noreferrer me"
+                aria-label="Twitter / X"
+              >
+                <Twitter size={16} strokeWidth={1.8} aria-hidden />
+                <span>Twitter</span>
+              </a>
+              <a
+                href={SITE_CONFIG.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer me"
+                aria-label="GitHub"
+              >
+                <Github size={16} strokeWidth={1.8} aria-hidden />
+                <span>GitHub</span>
+              </a>
+              <a
+                href={SITE_CONFIG.youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer me"
+                aria-label="YouTube"
+              >
+                <Youtube size={16} strokeWidth={1.8} aria-hidden />
+                <span>YouTube</span>
+              </a>
+              <a
+                href={SITE_CONFIG.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer me"
+                aria-label="LinkedIn"
+              >
+                <Linkedin size={16} strokeWidth={1.8} aria-hidden />
+                <span>LinkedIn</span>
+              </a>
+            </nav>
           </footer>
         </div>
         {GTAG_ID ? <GoogleAnalytics gaId={GTAG_ID} /> : null}

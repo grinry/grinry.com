@@ -3,6 +3,7 @@ title: "Rebuilding grinry.com as a content platform"
 description: "Tracking architecture and delivery decisions for this website project as it evolves."
 date: "2026-02-18"
 updated: "2026-02-19"
+draft: true
 tags:
   - project
   - architecture

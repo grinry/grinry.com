@@ -2,6 +2,7 @@
 title: "Bulk delete merged Git branches"
 description: "Simple tutorial on how to find and delete all merged branches in Git using CLI."
 date: "2024-06-07"
+draft: false
 tags:
   - tutorials
   - git

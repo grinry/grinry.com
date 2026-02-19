@@ -17,6 +17,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
     },
+    {
+      url: absoluteUrl("/about"),
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: absoluteUrl("/archive"),
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.7,
+    },
     ...CONTENT_SECTIONS.map((section) => ({
       url: absoluteUrl(`/${section}`),
       lastModified: now,

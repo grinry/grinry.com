@@ -2,17 +2,13 @@
 title: "Extending Amazon AWS EC2 instance volumes"
 description: "Step-by-step tutorial on how to extend EC2 instance volumes with zero downtime."
 date: "2024-06-07"
+draft: false
 tags:
   - tutorials
   - aws
   - ec2
 image: "/images/p_aws-ec2.webp"
 ---
-
-# Extending Amazon AWS EC2 instance volumes
-
-Step-by-step tutorial on how to extend EC2 instance volumes with zero downtime.
-
 I did write this tutorial for my team's wiki some time ago and thought that I could share it here. Skip to the end of the article to see a short version :)
 
 ## Long version
