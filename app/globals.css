@@ -9,6 +9,7 @@
   --border-strong: #1a1a1a;
   --code-bg: #f5f5f5;
   --code-text: #111111;
+  --toc-anchor-offset: 6.5rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -301,6 +302,17 @@ a {
   width: 100%;
 }
 
+.post-layout {
+  display: flex;
+  gap: 2rem;
+  align-items: start;
+}
+
+.post-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 .post-shell h1 {
   margin: 0.35rem 0 0.7rem;
   font-size: clamp(1.7rem, 4.2vw, 2.8rem);
@@ -426,6 +438,7 @@ a {
   margin-top: 1.9rem;
   margin-bottom: 0.55rem;
   line-height: 1.3;
+  scroll-margin-top: var(--toc-anchor-offset);
 }
 
 .markdown h2 {
@@ -450,9 +463,90 @@ a {
   padding-left: 1.2rem;
 }
 
+.markdown ul {
+  list-style: disc outside;
+}
+
+.markdown ol {
+  list-style: decimal outside;
+}
+
+.markdown ul ul {
+  list-style-type: circle;
+}
+
+.markdown ol ol {
+  list-style-type: lower-alpha;
+}
+
+.markdown li {
+  margin-top: 0.35rem;
+}
+
+.markdown li::marker {
+  color: var(--text);
+}
+
+.markdown hr {
+  margin-top: 1.1rem;
+  margin-bottom: 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.markdown strong {
+  font-weight: 650;
+  color: var(--text);
+}
+
+.markdown em {
+  font-style: italic;
+}
+
+.markdown del {
+  color: var(--muted);
+}
+
+.markdown table {
+  width: 100%;
+  margin-top: 0.95rem;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+.markdown thead {
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.markdown th,
+.markdown td {
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.55rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.markdown th {
+  font-weight: 600;
+}
+
+.markdown input[type="checkbox"] {
+  margin-right: 0.45rem;
+  accent-color: currentColor;
+}
+
 .markdown a {
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+.markdown img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin-top: 1rem;
+  border: 1px solid var(--border);
 }
 
 .markdown code {
@@ -482,6 +576,52 @@ a {
   border-left: 2px solid var(--border-strong);
   padding-left: 0.75rem;
   color: var(--muted);
+}
+
+.post-share {
+  margin-top: 1rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+.post-share-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.post-share-links {
+  margin-top: 0.55rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.post-share-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--border);
+  padding: 0.24rem 0.5rem;
+  font-size: 0.82rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.post-share-links a:hover {
+  text-decoration: underline;
+}
+
+.post-share-sidebar {
+  margin-top: 1rem;
+}
+
+.post-share-sidebar:first-child {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: 0;
 }
 
 .post-next {
@@ -521,6 +661,59 @@ a {
   color: inherit;
 }
 
+.post-toc {
+  flex: 0 0 230px;
+  width: 230px;
+  min-width: 0;
+  align-self: flex-start;
+  position: sticky;
+  top: 5.2rem;
+  max-height: calc(100svh - 6rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.post-toc-inner {
+  border-left: 1px solid var(--border);
+  padding-left: 0.9rem;
+}
+
+.post-toc-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.post-toc-list {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.post-toc-item {
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.post-toc-item a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.post-toc-item a:hover {
+  text-decoration: underline;
+}
+
+.post-toc-level-3 {
+  padding-left: 0.8rem;
+  color: var(--muted);
+}
+
 .empty-state {
   border: 1px dashed var(--border);
   padding: 0.95rem;
@@ -540,7 +733,7 @@ a {
   text-underline-offset: 2px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 680px) {
   .site-shell {
     width: 94vw;
   }
@@ -565,8 +758,32 @@ a {
     grid-template-columns: 1fr;
   }
 
+  .post-layout {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .post-toc {
+    width: 100%;
+    flex: 1 1 auto;
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .post-toc-inner {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    padding-left: 0;
+    padding-top: 0.9rem;
+  }
+
   .site-footer {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  :root {
+    --toc-anchor-offset: 8rem;
   }
 }

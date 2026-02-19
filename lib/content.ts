@@ -1,7 +1,10 @@
+import GithubSlugger from "github-slugger";
 import fs from "node:fs";
 import path from "node:path";
 
+import type { Element, Root } from "hast";
 import matter from "gray-matter";
+import { toString } from "mdast-util-to-string";
 import { cache } from "react";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeSlug from "rehype-slug";
@@ -9,11 +12,13 @@ import rehypeStringify from "rehype-stringify";
 import { remark } from "remark";
 import remarkGfm from "remark-gfm";
 import remarkRehype from "remark-rehype";
+import { visit } from "unist-util-visit";
 import { z } from "zod";
 
 import {
   CONTENT_SECTIONS,
   type ContentEntry,
+  type ContentHeading,
   type ContentSection,
   type RenderedContentEntry,
 } from "@/types/content";
@@ -34,7 +39,7 @@ const frontmatterSchema = z.object({
   updated: z.string().min(1).optional(),
   tags: z.array(z.string().min(1)).optional(),
   image: z.string().min(1).optional(),
-  draft: z.boolean(),
+  draft: z.boolean().default(false),
 });
 
 export function isContentSection(value: string): value is ContentSection {
@@ -203,16 +208,65 @@ export function getAllEntrySlugs(): string[] {
   return getAllEntries().map((entry) => entry.slug);
 }
 
+function rehypeMarkdownLinksNewTab() {
+  return (tree: Root) => {
+    visit(tree, "element", (node: Element) => {
+      if (node.tagName !== "a") {
+        return;
+      }
+
+      const href = node.properties?.href;
+
+      if (typeof href !== "string" || href.startsWith("#")) {
+        return;
+      }
+
+      node.properties = {
+        ...node.properties,
+        target: "_blank",
+        rel: "noopener noreferrer",
+      };
+    });
+  };
+}
+
 async function renderMarkdownToHtml(markdown: string): Promise<string> {
   const processed = await remark()
     .use(remarkGfm)
     .use(remarkRehype)
+    .use(rehypeMarkdownLinksNewTab)
     .use(rehypeSlug)
     .use(rehypeAutolinkHeadings, { behavior: "wrap" })
     .use(rehypeStringify)
     .process(markdown);
 
   return processed.toString();
+}
+
+function extractHeadings(markdown: string): ContentHeading[] {
+  const tree = remark().use(remarkGfm).parse(markdown);
+  const slugger = new GithubSlugger();
+  const headings: ContentHeading[] = [];
+
+  visit(tree, "heading", (node) => {
+    if (node.depth !== 2 && node.depth !== 3) {
+      return;
+    }
+
+    const text = toString(node).trim();
+
+    if (!text) {
+      return;
+    }
+
+    headings.push({
+      id: slugger.slug(text),
+      text,
+      level: node.depth,
+    });
+  });
+
+  return headings;
 }
 
 export const getRenderedEntryBySlug = cache(
@@ -224,11 +278,13 @@ export const getRenderedEntryBySlug = cache(
     }
 
     const html = await renderMarkdownToHtml(internalEntry.rawContent);
+    const headings = extractHeadings(internalEntry.rawContent);
     const publicEntry = toPublicEntry(internalEntry);
 
     return {
       ...publicEntry,
       html,
+      headings,
     };
   },
 );

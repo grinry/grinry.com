@@ -3,7 +3,7 @@ import { ContentCard } from "@/components/content-card";
 import { StructuredData } from "@/components/structured-data";
 import { getAllEntries } from "@/lib/content";
 import { websiteJsonLd } from "@/lib/json-ld";
-import { SITE_CONFIG } from "@/lib/site-config";
+// import { SITE_CONFIG } from "@/lib/site-config";
 
 
 export default function HomePage() {
@@ -12,15 +12,15 @@ export default function HomePage() {
   return (
     <>
       <StructuredData data={websiteJsonLd()} />
-      <section className="hero-section">
+      {/* <section className="hero-section">
         <p className="hero-kicker">Personal site</p>
         <h1>{SITE_CONFIG.headline}</h1>
         <p>{SITE_CONFIG.description}</p>
-      </section>
+      </section> */}
 
       <section className="section-stack">
         <div className="section-heading-row">
-          <h2>Latest posts</h2>
+          <h2>Articles and tutorials</h2>
         </div>
         {latestEntries.length > 0 ? (
           <div className="content-grid">
@@ -29,7 +29,7 @@ export default function HomePage() {
             ))}
           </div>
         ) : (
-          <p>No content yet. Add .md files inside the content folder to start publishing.</p>
+          <p>No content yet.</p>
         )}
       </section>
     </>

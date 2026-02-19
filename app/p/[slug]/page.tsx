@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Facebook, Linkedin, Twitter } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -94,49 +95,109 @@ export default async function ContentPage({ params }: ContentPageProps) {
   const entries = getAllEntries();
   const currentIndex = entries.findIndex((item) => item.slug === entry.slug);
   const nextEntry = currentIndex >= 0 ? entries[currentIndex + 1] : undefined;
+  const shareUrl = absoluteUrl(entry.url);
+  const encodedShareUrl = encodeURIComponent(shareUrl);
+  const encodedTitle = encodeURIComponent(entry.title);
 
   return (
     <>
       <StructuredData data={entryJsonLd(entry)} />
       <article className="post-shell">
-        <p className="post-eyebrow">
-          <Link href={`/${entry.section}`}>{SECTION_LABELS[entry.section]}</Link>
-        </p>
-        <h1>{entry.title}</h1>
-        <p className="post-description">{entry.description}</p>
-        <p className="post-meta">
-          <time dateTime={entry.date}>{formatDate(entry.date)}</time>
-          <span aria-hidden>·</span>
-          <span>{entry.readingTimeMinutes} min read</span>
-          {entry.updated ? (
-            <>
+        <div className="post-layout">
+          <div className="post-main">
+            <p className="post-eyebrow">
+              <Link href={`/${entry.section}`}>{SECTION_LABELS[entry.section]}</Link>
+            </p>
+            <h1>{entry.title}</h1>
+            <p className="post-description">{entry.description}</p>
+            <p className="post-meta">
+              <time dateTime={entry.date}>{formatDate(entry.date)}</time>
               <span aria-hidden>·</span>
-              <span>Updated {formatDate(entry.updated)}</span>
-            </>
-          ) : null}
-        </p>
-        <ul className="tag-list" aria-label="Entry category and tags">
-          <li>
-            <Link href={`/${entry.section}`}>{SECTION_LABELS[entry.section]}</Link>
-          </li>
-          {entry.tags.map((tag) => (
-            <li key={tag}>{tag}</li>
-          ))}
-        </ul>
-
-        <div className="markdown" dangerouslySetInnerHTML={{ __html: entry.html }} />
-
-        {nextEntry ? (
-          <nav className="post-next" aria-label="Next post">
-            <p className="post-next-label">Next post</p>
-            <p className="post-next-link">
-              <Link href={nextEntry.url}>{nextEntry.title}</Link>
+              <span>{entry.readingTimeMinutes} min read</span>
+              {entry.updated ? (
+                <>
+                  <span aria-hidden>·</span>
+                  <span>Updated {formatDate(entry.updated)}</span>
+                </>
+              ) : null}
             </p>
-            <p className="post-next-meta">
-              <Link href={`/${nextEntry.section}`}>{SECTION_LABELS[nextEntry.section]}</Link>
-            </p>
-          </nav>
-        ) : null}
+            <ul className="tag-list" aria-label="Entry category and tags">
+              <li>
+                <Link href={`/${entry.section}`}>{SECTION_LABELS[entry.section]}</Link>
+              </li>
+              {entry.tags.map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
+
+            <div className="markdown" dangerouslySetInnerHTML={{ __html: entry.html }} />
+
+            {nextEntry ? (
+              <nav className="post-next" aria-label="Next post">
+                <p className="post-next-label">Next post</p>
+                <p className="post-next-link">
+                  <Link href={nextEntry.url}>{nextEntry.title}</Link>
+                </p>
+                <p className="post-next-meta">
+                  <Link href={`/${nextEntry.section}`}>{SECTION_LABELS[nextEntry.section]}</Link>
+                </p>
+              </nav>
+            ) : null}
+          </div>
+
+          <aside className="post-toc" aria-label="Post navigation">
+            <div className="post-toc-inner">
+              {entry.headings.length > 0 ? (
+                <>
+                <p className="post-toc-label">Contents</p>
+                <ul className="post-toc-list">
+                  {entry.headings.map((heading) => (
+                    <li
+                      key={heading.id}
+                      className={`post-toc-item post-toc-level-${heading.level}`}
+                    >
+                      <a href={`#${heading.id}`}>{heading.text}</a>
+                    </li>
+                  ))}
+                </ul>
+                </>
+              ) : null}
+
+              <nav className="post-share post-share-sidebar" aria-label="Share this post">
+                <p className="post-share-label">Share</p>
+                <div className="post-share-links">
+                  <a
+                    href={`https://twitter.com/intent/tweet?url=${encodedShareUrl}&text=${encodedTitle}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Share on Twitter"
+                  >
+                    <Twitter size={15} strokeWidth={1.8} aria-hidden />
+                    <span>Twitter</span>
+                  </a>
+                  <a
+                    href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedShareUrl}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Share on LinkedIn"
+                  >
+                    <Linkedin size={15} strokeWidth={1.8} aria-hidden />
+                    <span>LinkedIn</span>
+                  </a>
+                  <a
+                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodedShareUrl}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Share on Facebook"
+                  >
+                    <Facebook size={15} strokeWidth={1.8} aria-hidden />
+                    <span>Facebook</span>
+                  </a>
+                </div>
+              </nav>
+            </div>
+          </aside>
+        </div>
       </article>
     </>
   );

@@ -11,6 +11,7 @@ Static-first personal website built with Next.js 16 + TypeScript and exported fo
 - Filename date prefixes are supported and stripped from public slugs (example: `2024_04_01_my-post.md` -> `/p/my-post`).
 - SEO defaults + per-page metadata.
 - Build-time `sitemap.xml` and `robots.txt`.
+- Build-time `rss.xml` feed at `/rss.xml`.
 - JSON-LD structured data (`WebSite`, section collections, and post schemas).
 - PWA manifest + service worker registration.
 - Open Graph images from frontmatter (`image`) or dynamically generated per post.
@@ -46,6 +47,14 @@ draft: false # required
 
 `draft` is required for every entry. Any entry with `draft: true` is excluded from the generated site.
 
+Markdown body supports inline images in posts, for example:
+
+```md
+![Alt text](/images/example.png)
+```
+
+Place image files in `public/images` (or another `public/` subdirectory) so they resolve correctly in static export.
+
 ## Commands
 
 ```bash
@@ -66,4 +75,3 @@ bun run build
 ## Inspirations
 
 nice web design for web: https://joshwcomeau.com/
-

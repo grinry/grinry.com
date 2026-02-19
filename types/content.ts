@@ -26,6 +26,13 @@ export interface ContentEntry extends ContentFrontmatter {
   lastModified: string;
 }
 
+export interface ContentHeading {
+  id: string;
+  text: string;
+  level: 2 | 3;
+}
+
 export interface RenderedContentEntry extends ContentEntry {
   html: string;
+  headings: ContentHeading[];
 }

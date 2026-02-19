@@ -12,13 +12,15 @@ tags:
 
 This project has one clear rule: content and metadata should come from one source of truth.
 
+# Here we begin
+
 ## Current state
 
 - Blog, project notes, and updates all read from markdown files.
 - Every content item is published via slug pages.
 - JSON-LD and Open Graph are generated per page.
 
-## Next steps
+### Next steps
 
 - Add richer code block styling.
 - Add a tiny changelog feed for updates.

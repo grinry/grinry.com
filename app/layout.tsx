@@ -91,7 +91,6 @@ export default function RootLayout({
                 Rytis Grincevičius
               </Link>
               <nav className="site-nav" aria-label="Primary">
-                <Link href="/">Homepage</Link>
                 {/* <Link href="/projects">Projects</Link> */}
                 {/* <Link href="/updates">Updates</Link> */}
                 <Link href="/archive">Archive</Link>
